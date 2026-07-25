@@ -23,6 +23,7 @@
   --rule:rgba(232,228,219,.13); --rule-strong:rgba(232,228,219,.24);
   --accent:#E9B330; --accent-soft:#F6CE6A; --accent-text:#E9B330; --on-accent:#0B1322;
   --wash:rgba(233,179,48,.05); --tint:rgba(232,228,219,.045);
+  --glass:rgba(7,12,22,.88); --accent-40:rgba(233,179,48,.4); --accent-22:rgba(233,179,48,.22); --ring:rgba(7,12,22,.7);
   --shadow:0 30px 90px -34px rgba(0,0,0,.85);
   --t-water:#3D8BD9; --t-waste:#C89B6E; --t-meds:#E9B330; --t-animals:#7FA8B8; --t-food:#D98246;
 
@@ -43,6 +44,7 @@
   --rule:rgba(13,21,38,.14); --rule-strong:rgba(13,21,38,.26);
   --accent:#E9B330; --accent-soft:#C8901A; --accent-text:#8A6108; --on-accent:#0B1322;
   --wash:rgba(138,97,8,.05); --tint:rgba(13,21,38,.035);
+  --glass:rgba(247,245,240,.9); --accent-40:rgba(138,97,8,.42); --accent-22:rgba(138,97,8,.28); --ring:rgba(247,245,240,.75);
   --shadow:0 30px 80px -40px rgba(13,21,38,.4);
   --t-water:#2C6FB0; --t-waste:#7A552E; --t-meds:#8A6108; --t-animals:#3B606E; --t-food:#8E4718;
   color-scheme:light;
@@ -119,7 +121,7 @@ h1,h2,h3,h4{letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
    HEADER
    ============================================================ */
 .hdr{position:sticky;top:0;z-index:80;background:transparent;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
-.hdr.is-stuck{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(150%) blur(14px);backdrop-filter:saturate(150%) blur(14px);box-shadow:0 1px 0 var(--rule)}
+.hdr.is-stuck{background:var(--glass);-webkit-backdrop-filter:saturate(150%) blur(14px);backdrop-filter:saturate(150%) blur(14px);box-shadow:0 1px 0 var(--rule)}
 .hdr__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-block:14px}
 .hdr__logo img{height:32px;width:auto}
 .hdr__logo .lg-light{display:none}
@@ -137,11 +139,18 @@ h1,h2,h3,h4{letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
 .tool .ic-sun{display:none}
 [data-theme="light"] .tool .ic-sun{display:block}
 [data-theme="light"] .tool .ic-moon{display:none}
-.hdr__cta{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-text);white-space:nowrap;padding:10px 15px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent);border-radius:2px;transition:background .4s,color .4s}
+.hdr__cta{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-text);white-space:nowrap;padding:10px 15px;box-shadow:inset 0 0 0 1px var(--accent-40);border-radius:2px;transition:background .4s,color .4s}
 .hdr__cta:hover{background:var(--accent);color:var(--on-accent)}
 .hdr__prog{position:absolute;left:0;bottom:0;height:1px;background:var(--accent);width:0;transition:width .12s linear}
 .hdr__prog::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--accent);color:var(--accent);animation:beatGlow var(--bpm) linear infinite}
-@media (max-width:1060px){.hdr__nav{display:none}}
+.menu{display:none}
+.hdr__panel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:var(--s2) var(--pad) var(--s4);flex-direction:column;box-shadow:var(--shadow)}
+.hdr__panel[hidden]{display:none}
+.hdr__panel a{display:block;padding:14px 0;font-size:17px;font-weight:700;letter-spacing:-.02em;border-bottom:1px solid var(--rule)}
+.hdr__panel a:last-child{border-bottom:0;color:var(--accent-text)}
+@media (max-width:1060px){.hdr__nav{display:none}.menu{display:inline-flex}.hdr__panel{display:flex}}
+@media (min-width:1061px){.hdr__panel{display:none!important}}
+@media (pointer:coarse){.spot{width:44px;height:44px}.tool{height:40px;min-width:40px}}
 @media (max-width:520px){.hdr__cta{display:none}}
 
 /* ============================================================
@@ -170,7 +179,7 @@ body.loaded .hero__meta::before{transform:scaleX(1)}
 /* ============================================================
    MISSION
    ============================================================ */
-.mission{border-block:1px solid color-mix(in srgb,var(--accent) 22%,transparent);background:linear-gradient(180deg,var(--wash),transparent);padding-top:var(--s5);padding-bottom:var(--s6)}
+.mission{border-block:1px solid var(--accent-22);background:linear-gradient(180deg,var(--wash),transparent);padding-top:var(--s5);padding-bottom:var(--s6)}
 .mission__head{display:flex;flex-direction:column;gap:var(--s3)}
 .mission__q{font-size:clamp(23px,3.1vw,38px);font-weight:500;line-height:1.3;letter-spacing:-.028em;max-width:32ch;text-wrap:balance}
 .mission__q strong{font-weight:800;color:var(--accent-text)}
@@ -251,7 +260,7 @@ body.loaded .hero__meta::before{transform:scaleX(1)}
 .proj__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);padding:var(--s5);border-bottom:1px solid var(--rule);align-items:start}
 .proj__meta{display:flex;flex-wrap:wrap;gap:var(--s1)}
 .chip{font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--rule);border-radius:99px;color:var(--text-faint)}
-.chip--live{color:var(--accent-text);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.chip--live{color:var(--accent-text);border-color:var(--accent-40)}
 @media (max-width:860px){.proj__top{grid-template-columns:1fr;gap:var(--s4);padding:var(--s4)}}
 
 .map{position:relative}
@@ -263,7 +272,7 @@ body.loaded .hero__meta::before{transform:scaleX(1)}
 .spot{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
 .spot i{position:absolute;inset:0;border:1.5px solid currentColor;border-radius:50%;opacity:.5;font-style:normal}
 .spot.is-high i{animation:beat var(--bpm) var(--ease) infinite}
-.spot b{width:11px;height:11px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,var(--bg) 70%,transparent);transition:transform .45s var(--spring)}
+.spot b{width:11px;height:11px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px var(--ring);transition:transform .45s var(--spring)}
 .spot:hover b,.spot:focus-visible b,.spot.is-on b{transform:scale(1.5)}
 .spot.is-on i{opacity:1}
 .map__body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
@@ -385,14 +394,32 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
 .no-js .princ__ico path,.no-js .princ__ico circle{stroke-dashoffset:0}
 .no-js .map__panel{display:none}
 
+/* Reduced motion means less motion, not none. Fades and colour changes are
+   kept; travel, scale, parallax and anything that loops forever are removed,
+   since those are what actually trigger vestibular symptoms. */
 @media (prefers-reduced-motion:reduce){
   html:focus-within{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .rv,.rv-pop,.load{opacity:1!important;transform:none!important}
-  .rv-wipe{clip-path:none!important}
-  .svc__rule,.fig::after,.hero__meta::before,.util::before{transform:scaleX(1)!important}
-  .princ__ico path,.princ__ico circle{stroke-dashoffset:0!important}
-  .cld__run{opacity:.7!important;stroke-dashoffset:0!important;stroke-dasharray:none!important}
+
+  /* sections still fade in, they just stop sliding */
+  .js .rv,.js .rv-pop,.js .load{transform:none!important;transition:opacity .7s var(--ease);transition-delay:var(--d,0ms)}
+  .js .rv-wipe{clip-path:none!important;opacity:0;transition:opacity .7s var(--ease);transition-delay:var(--d,0ms)}
+  .js .rv-wipe.in{opacity:1}
+
+  /* nothing loops forever */
+  .cld__run,.hdr__prog::after,.ftr__heart,.cld.in .cld__node,.fig--accent.in .fig__n,
+  .princ__c.in .princ__ico--live,.svc:hover .svc__pip,.member:hover .member__init,
+  .btn:hover::after,.spot.is-high i{animation:none!important}
+  .cld__run{opacity:.7;stroke-dasharray:none;stroke-dashoffset:0}
+
+  /* hover keeps its colour change and loses its movement */
+  .btn:hover,.partner:hover,.ftr__links a:hover,.svc:hover .svc__h,
+  .partner:hover .partner__logo img,.spot:hover b,.spot:focus-visible b,.spot.is-on b,
+  .btn:hover .btn__arrow,.tlink:hover span{transform:none!important}
+
+  /* rules and icons are simply drawn already */
+  .svc__rule,.fig::after,.hero__meta::before,.util::before{transform:scaleX(1)!important;transition:none!important}
+  .princ__ico path,.princ__ico circle{stroke-dashoffset:0!important;transition:none!important}
+  .hero h1 em::after{transform:scaleX(1)!important;transition:none!important}
 }
 </style>
 </head>
@@ -421,8 +448,21 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
       </button>
       <button class="tool" id="langBtn" type="button"><span id="langLabel">FR</span><span class="sr" id="langSr">Passer en français</span></button>
       <a class="hdr__cta" href="#contact" data-i18n="nav.cta">Get in touch</a>
+      <button class="tool menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="sr" data-i18n="nav.menu">Menu</span>
+      </button>
     </div>
   </div>
+  <nav class="hdr__panel" id="menuPanel" hidden aria-label="Sections">
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#approach" data-i18n="nav.approach">Approach</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
+    <a href="#partners" data-i18n="nav.partners">Partners</a>
+    <a href="#team" data-i18n="nav.team">Team</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
   <div class="hdr__prog" id="prog" aria-hidden="true"></div>
 </header>
 
@@ -862,6 +902,7 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
       'skip':'Skip to content',
       'nav.about':'About','nav.services':'Services','nav.approach':'Approach','nav.projects':'Projects',
       'nav.partners':'Partners','nav.team':'Team','nav.contact':'Contact','nav.cta':'Get in touch',
+      'nav.menu':'Menu',
       'hero.eyebrow':'Healthcare quality consultancy · Est. 2021',
       'hero.h1':'Better healthcare,<br>built by a family<br>who <em>practises</em> it.',
       'hero.lede':"We're the Irabor family — physicians, a surgeon, a scientist, an engineer and an architect. HQS turns decades inside hospitals and clinics into one thing: better quality of care, from the ward to the community.",
@@ -956,6 +997,7 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
       'skip':'Aller au contenu',
       'nav.about':'À propos','nav.services':'Services','nav.approach':'Approche','nav.projects':'Projets',
       'nav.partners':'Partenaires','nav.team':'Équipe','nav.contact':'Contact','nav.cta':'Nous écrire',
+      'nav.menu':'Menu',
       'hero.eyebrow':'Conseil en qualité des soins · Depuis 2021',
       'hero.h1':'De meilleurs soins,<br>bâtis par une famille<br>qui les <em>pratique</em>.',
       'hero.lede':"Nous sommes la famille Irabor — des médecins, un chirurgien, un scientifique, un ingénieur et une architecte. HQS transforme des décennies passées dans les hôpitaux et les cliniques en une seule chose : une meilleure qualité des soins, du service hospitalier jusqu'à la communauté.",
@@ -1154,10 +1196,10 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
   });
 
   var io = null;
-  if ('IntersectionObserver' in window && !RM) {
+  if ('IntersectionObserver' in window) {
     io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:.1, rootMargin:'0px 0px -7% 0px'});
+    }, {threshold:0, rootMargin:'0px 0px -6% 0px'});
   }
   function observe(el){ if (io) io.observe(el); else el.classList.add('in'); }
   safe('reveals', function(){ document.querySelectorAll('.rv, .rv-pop, .rv-wipe, .svc, .fig, .princ__c, .cld').forEach(observe); });
@@ -1214,6 +1256,18 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
       });
     });
   }
+  });
+
+  safe('menu', function(){
+    var btn = document.getElementById('menuBtn'), panel = document.getElementById('menuPanel');
+    function set(open){
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function(){ set(panel.hidden); });
+    panel.addEventListener('click', function(e){ if (e.target.tagName === 'A') set(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 1060) set(false); });
   });
 
   var EMAIL = 'achiaka.irabor@gmail.com';
@@ -1295,11 +1349,13 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
 
     function resize(){
       var r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) { W = H = 0; return false; }
       DPR = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height;
       cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
       ctx.setTransform(DPR,0,0,DPR,0,0);
       cx = W/2; cy = H/2; R = Math.min(W,H)/2;
+      return true;
     }
 
     /* rounded shoulders, soft cleft, a fine point */
@@ -1318,6 +1374,7 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
     }
 
     function draw(ts){
+      if (!W || !H) { if (!RM) raf = requestAnimationFrame(draw); return; }
       var sec = ts/1000, beat = RM ? .35 : pulse(sec);
       var gold = css('--accent'), soft = css('--accent-soft'), ink = css('--text');
       var light = isLight();
@@ -1415,9 +1472,14 @@ body.loaded .load{opacity:1;transform:none;transition:opacity 1s var(--ease),tra
     function stop(){ if (raf) { cancelAnimationFrame(raf); raf = null; } }
     window.__heartRedraw = function(){ if (RM) draw(0); };
 
-    resize();
-    if (RM) draw(0); else start();
-    window.addEventListener('resize', function(){ resize(); if (RM) draw(0); });
+    var sized = resize();
+    if (RM) { if (sized) draw(0); } else { start(); }
+    window.addEventListener('resize', function(){ if (resize() && RM) draw(0); });
+    if (typeof ResizeObserver !== 'undefined') {
+      try { new ResizeObserver(function(){ if (resize()) { if (RM) draw(0); else start(); } }).observe(cv); } catch (e) {}
+    }
+    window.addEventListener('load', function(){ if (resize() && RM) draw(0); });
+    window.addEventListener('orientationchange', function(){ setTimeout(function(){ if (resize() && RM) draw(0); }, 150); });
     if (!RM) {
       window.addEventListener('pointermove', function(e){
         var r = cv.getBoundingClientRect();
